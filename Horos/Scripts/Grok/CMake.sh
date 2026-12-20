@@ -36,7 +36,7 @@ mkdir -p "$cmake_dir"
 export CC=clang
 export CXX=clang
 
-args=("$source_dir")
+args=("$source_dir" -DCMAKE_POLICY_VERSION_MINIMUM=3.5)
 cfs=($OTHER_CFLAGS)
 cxxfs=($OTHER_CPLUSPLUSFLAGS)
 ldfs=($OTHER_LDFLAGS)
