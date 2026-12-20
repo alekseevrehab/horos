@@ -30,6 +30,8 @@ jobs:
           sed -i '' 's/BUILD_CODEC=ON/BUILD_CODEC=OFF/g' Horos/Scripts/Grok/CMake.sh
           sed -i '' 's|<fp.h>|<math.h>|g' VTK/ThirdParty/png/vtkpng/pngpriv.h
           sed -i '' 's|cmake_dir/src/lib/openjp2/libopenjp2.a|cmake_dir/bin/libopenjp2.a|g' Horos/Scripts/Grok/Make.sh
+          sed -i '' 's|include/openjpeg-2.5|include/OpenJPEG|g' Horos/Scripts/GDCM/CMake.sh
+          sed -i '' 's|^cmake "|PKG_CONFIG_PATH="$openjpeg_install/lib/pkgconfig" cmake "|' Horos/Scripts/GDCM/CMake.sh
           
       - name: Compile
         run: |
